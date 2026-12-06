@@ -652,6 +652,10 @@ function renderList() {
       });
     });
   } else {
+    // Most recently picked up first; items without a doneAt sink to the bottom.
+    entries.sort(function(a,b){
+      return String(b[1].doneAt || '').localeCompare(String(a[1].doneAt || ''));
+    });
     entries.forEach(function(e){
       list.appendChild(buildCard(e[0],e[1]));
       renderBarcode(e[1].code||e[0],'bc_'+e[0]);
